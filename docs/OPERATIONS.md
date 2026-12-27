@@ -2,7 +2,7 @@
 
 ## Current release status
 
-This repository is a development release. Product prices are demonstration values until approved in settings. The configurator and persistent browser cart work without service credentials. Orders, inquiries, administrator changes, shipping purchases, and email delivery require the configured backend; unavailable services are never reported as successful.
+This repository is a development release. Demonstration prices remain internal and are hidden from the storefront until `pricingApproved` is enabled in settings. The configurator and persistent browser cart work without service credentials. Orders, inquiries, administrator changes, shipping purchases, and email delivery require the configured backend; unavailable services are never reported as successful.
 
 An authorized Vercel project named `lulu-garden-tags` was created in the connected Jon Lu LLC team. The project uses Next.js and Node.js 24. Its default Vercel authentication protection is retained. A project is not itself a successful deployment; deployment results are recorded separately after the build completes.
 
@@ -68,7 +68,7 @@ Checkout additionally calls `manufacturingColorRequests` and stores an order-lev
 
 For example, a requested base named “My sea-green PETG” with `#1A6B62` remains distinct from the curated “Forest” reference. Do not substitute either its name or color without customer approval. Screen references are not a guarantee of an exact physical color match.
 
-The authenticated `/api/admin/orders` response includes the order-level manufacturing snapshot and each stored order-item design. The current admin queue shows wording and a downloadable SVG proof; it does not yet display a dedicated color-availability checklist or maintain filament stock. Inspect the stored per-item design for the exact names and references, and use its proof to review placement. Do not correlate items by the order of nested database results: `itemIndex` refers only to the original checkout request. Confirm filament availability separately before authorizing production. The global manufacturing launch interlock remains unchanged.
+The authenticated `/api/admin/orders` response includes the order-level manufacturing snapshot and each stored order-item design. The admin queue shows each item’s wording, requested base and raised-detail color names and hex references, and a downloadable SVG proof. These labels come directly from that item’s saved design, including original Black/Yellow references for version 1. There is no stock tracking or color-availability confirmation checklist yet; use the proof to review placement and confirm material availability separately. Do not correlate items by the order of nested database results: `itemIndex` refers only to the original checkout request. Confirm filament availability separately before authorizing production. The global manufacturing launch interlock remains unchanged.
 
 ## Deployment and rollback
 

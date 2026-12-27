@@ -2,7 +2,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { canTransition, orderStatuses, type OrderStatus } from '@/lib/server/order-state';
 import type { ShopSettings } from '@/lib/server/settings';
-import type { DesignConfig } from '@/lib/design';
+import { getDesignColors, type DesignConfig } from '@/lib/design';
 type Order = {
   id: string;
   reference: string;
@@ -243,12 +243,22 @@ export default function AdminDashboard() {
                 · {new Date(order.created_at).toLocaleDateString()}
               </p>
               <ul>
-                {order.order_items.map((item) => (
-                  <li key={item.id}>
-                    {item.quantity} × <em>{item.design.line1}</em> / {item.design.line2} ·{' '}
-                    <a href={`/api/admin/export?item=${item.id}`}>Download development SVG proof</a>
-                  </li>
-                ))}
+                {order.order_items.map((item) => {
+                  const colors = getDesignColors(item.design);
+                  return (
+                    <li key={item.id}>
+                      {item.quantity} × <em>{item.design.line1}</em> / {item.design.line2} ·{' '}
+                      <a href={`/api/admin/export?item=${item.id}`}>
+                        Download development SVG proof
+                      </a>
+                      <p>
+                        Requested PETG colors: base {colors.base.name} ({colors.base.hex}); raised
+                        details {colors.detail.name} ({colors.detail.hex}). Availability requires
+                        confirmation.
+                      </p>
+                    </li>
+                  );
+                })}
               </ul>
               {orderStatuses.some((status) => canTransition(order.status, status)) && (
                 <form
