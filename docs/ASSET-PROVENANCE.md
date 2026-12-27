@@ -4,6 +4,14 @@
 
 The initial `/workspace` inventory contained no owner-provided CAD, STEP, STL, 3MF, SVG, manufacturing proofs, product photography, or validated Coupon E mounting profile. There was no existing application checkout. No production geometry has been inferred from text and represented as validated.
 
+## Owner-provided photographic references
+
+After the initial workspace inventory, the owner supplied three photographs in the conversation: a finished tag front, tag backs with two wire stake legs, and a printer plate holding tags. These are now available as visual references. At the time of this documentation update, the original photographs are present only in the conversation; no original-photo file has been saved in the project, and no local source filename is claimed.
+
+The photographs show a central raised arch above flat shoulders, a small botanical icon centered at the top, bold raised lettering in a black-and-white treatment, and two wire legs behind the plaque. These details guide the promotional imagery in this update. The black-and-white appearance is an observed color treatment, not a replacement for the original black/yellow manufacturing specification or proof of stocked filament colors.
+
+The photographs are not CAD files, dimensional measurements, or evidence that an inferred mounting channel matches the validated Coupon E profile. They do not independently verify nozzle settings, font outlines, fit tolerances, or outdoor performance. No mounting geometry is reconstructed from the images, and the shared versioned SVG renderer and saved customer designs are unchanged by this imagery-only update.
+
 ## Application-created assets
 
 - LuLu wordmark and botanical mark: original vector/typographic composition created for this project.
@@ -12,6 +20,26 @@ The initial `/workspace` inventory contained no owner-provided CAD, STEP, STL, 3
 - Editorial decorations: original SVG/CSS artwork, where used.
 
 The application does not incorporate fabricated customer reviews, unverified certifications, the owner's biography, or an invented business address. No AI inference service is used during checkout.
+
+## Generated garden-scene assets
+
+The following three promotional scenes were created with `image_gen` using the owner-provided chat photographs as product-appearance references. They are generated garden and arboretum settings, not photographs of documented customer plantings or evidence of real installations. The homepage identifies them as “AI-generated garden scenes based on LuLu product photos.”
+
+| Published asset                            | Scene and displayed tag                                                    | Dimensions  | File size     |
+| ------------------------------------------ | -------------------------------------------------------------------------- | ----------- | ------------- |
+| `public/images/garden/conifer-garden.webp` | Conifer garden; black/light tag labeled “Pinus parviflora” / “Aoi”         | 1536 × 1024 | 360,654 bytes |
+| `public/images/garden/arboretum-path.webp` | Arboretum path; black/light tag labeled “Abies koreana” / “Ice Breaker”    | 1536 × 1024 | 409,978 bytes |
+| `public/images/garden/garden-border.webp`  | Garden border; forest/ivory tag labeled “Acer palmatum” / “Japanese maple” | 1536 × 1024 | 286,098 bytes |
+
+The generation workflow retained the final PNG sources in the task workspace, outside the application repository:
+
+- Conifer garden: `/workspace/generated_images/exec-f4584114-033f-4891-98c6-6bb4642c4415.png`.
+- Arboretum path: `/workspace/generated_images/exec-77943ac5-f075-44a9-8490-d8a3ea339d49.png`.
+- Garden border: `/workspace/generated_images/exec-45e1ed56-82a7-4cae-9a8a-6822b45439f3.png`.
+
+The garden-border image was finalized through `image_gen` with the common-name second line “Japanese maple.” The final PNGs were encoded to WebP with Sharp at quality 90; dimensions and framing were preserved. Published file dimensions and sizes were checked against the local assets.
+
+These are fixed marketing images, separate from the deterministic SVG preview and proof system. They do not update with customer color or wording choices, certify botanical identification, establish a physical color match, or validate manufacturing geometry. The photograph-inspired silhouette in these scenes does not change the existing saved renderers or authorize reconstruction of the rear mounting channel. Image generation took place during this content update, not during customer customization or checkout.
 
 ## Product specifications supplied by the owner
 
@@ -28,7 +56,7 @@ The supplied 2.8 mm staple diameter, 30 mm staple outside width, 3.2 mm channel 
 3. Licensed manufacturing font files and validated nozzle/layer/stroke parameters.
 4. Physical proofs for representative short, long, accented, hybrid, and cultivar names.
 5. Outdoor material/performance claims supported by the owner's evidence.
-6. Original or licensed product photography and any owner-approved biographical material.
+6. Durable original-photo files and permission records for any owner photographs published directly. The three current source photos are chat-only references. Any biographical material still requires owner approval.
 
 The user brief ended during section 8 at “approved CAD model and nozzle.” The unsupplied continuation is an outstanding requirement, not an implemented specification.
 

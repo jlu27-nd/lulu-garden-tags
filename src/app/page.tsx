@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { ProductPortrait } from '@/components/product-portrait';
+import { GardenHero } from '@/components/garden-hero';
 import { TagPreview } from '@/components/tag-preview';
 import { defaultDesign, COLOR_PALETTES } from '@/lib/design';
 import { getSettings } from '@/lib/server/settings';
@@ -12,44 +13,13 @@ export default async function Home() {
   const ivory = COLOR_PALETTES.find((p) => p.id === 'ivory-forest') ?? COLOR_PALETTES[0];
   return (
     <>
-      <section className="shop-hero section-shell">
-        <div className="shop-hero-copy">
-          <p className="product-category">Personalized garden markers</p>
-          <h1>
-            Remember <br />
-            every plant.
-          </h1>
-          <p className="hero-description">
-            Give your plants a name you can read. Custom garden tags with raised lettering, a
-            botanical illustration, and colors chosen by you.
-          </p>
-          <div className="hero-purchase">
-            <Link className="button primary" href="/design">
-              Create your garden tag <ArrowRight size={18} />
-            </Link>
-            <span>
-              {settings.pricingApproved
-                ? `$${(settings.unitPriceCents / 100).toFixed(2)} per personalized tag`
-                : 'Design yours now · ordering opens soon'}
-            </span>
-          </div>
-          <dl className="hero-facts">
-            <div>
-              <dt>Personalization</dt>
-              <dd>Two lines of your text</dd>
-            </div>
-            <div>
-              <dt>Material</dt>
-              <dd>Two-color PETG</dd>
-            </div>
-            <div>
-              <dt>Size</dt>
-              <dd>95 × 45 mm</dd>
-            </div>
-          </dl>
-        </div>
-        <ProductPortrait />
-      </section>
+      <GardenHero
+        priceLabel={
+          settings.pricingApproved
+            ? `$${(settings.unitPriceCents / 100).toFixed(2)} per personalized tag`
+            : undefined
+        }
+      />
       <section className="name-section section-shell" aria-labelledby="names-heading">
         <div className="name-section-heading">
           <h2 id="names-heading">
@@ -141,34 +111,7 @@ export default async function Home() {
         </div>
       </section>
       <section className="color-editorial section-shell" id="colors">
-        <div
-          className="color-editorial-art"
-          aria-label="Examples of forest green and ivory garden tags"
-        >
-          <div className="color-stack-tag stack-one">
-            <TagPreview
-              design={{
-                ...defaultDesign,
-                line1: 'Salvia',
-                line2: 'Kitchen sage',
-                illustrationId: 'herb',
-                colors: { base: forest.base, detail: forest.detail },
-              }}
-            />
-          </div>
-          <div className="color-stack-tag stack-two">
-            <TagPreview
-              design={{
-                ...defaultDesign,
-                line1: 'Lavandula',
-                line2: 'Lavender',
-                illustrationId: 'flower',
-                colors: { base: ivory.base, detail: ivory.detail },
-              }}
-            />
-          </div>
-          <div className="color-material-note">Color combinations shown for inspiration.</div>
-        </div>
+        <ProductPortrait compact />
         <div className="color-editorial-copy">
           <p className="product-category">Plaque & raised details</p>
           <h2>Choose colors for your garden.</h2>
