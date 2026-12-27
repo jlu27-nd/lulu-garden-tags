@@ -4,7 +4,7 @@ import { Minus, Plus, ShoppingBag } from 'lucide-react';
 import { useCart } from '@/components/cart-provider';
 import { TagPreview } from '@/components/tag-preview';
 import { PageHeading } from '@/components/page-heading';
-import { UNIT_PRICE_CENTS } from '@/lib/design';
+import { UNIT_PRICE_CENTS, getDesignColors } from '@/lib/design';
 const money = (cents: number) =>
   new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(cents / 100);
 export default function Cart() {
@@ -13,7 +13,7 @@ export default function Cart() {
   const price = 'unitPriceCents' in cart ? Number(cart.unitPriceCents) : UNIT_PRICE_CENTS;
   return (
     <>
-      <PageHeading eyebrow="A FEW THINGS FOR YOUR GARDEN" title="Your garden bag." />
+      <PageHeading title="Your saved garden tags" />
       {!ready ? (
         <div className="loading-state" role="status">
           Finding your saved designs…
@@ -21,10 +21,9 @@ export default function Cart() {
       ) : !items.length ? (
         <div className="empty-state">
           <ShoppingBag size={42} strokeWidth={1} />
-          <h2>Something lovely starts here.</h2>
+          <h2>Your bag is ready for a design.</h2>
           <p>
-            Your bag is waiting for a tag that’s all your own. Pick a plant, add your words, and
-            make yourself at home.
+            Choose your plant names, colors, and illustration. Your saved designs will appear here.
           </p>
           <Link href="/design" className="button primary">
             Design your first tag ↗
@@ -46,6 +45,10 @@ export default function Cart() {
                 <div>
                   <h2>{item.design.line1}</h2>
                   <p>{item.design.line2}</p>
+                  <p className="cart-color-description">
+                    {getDesignColors(item.design).base.name} plaque ·{' '}
+                    {getDesignColors(item.design).detail.name} lettering
+                  </p>
                   <div className="quantity-control">
                     <button
                       aria-label={`Decrease quantity for ${item.design.line2}`}
@@ -67,24 +70,25 @@ export default function Cart() {
                     Remove {item.design.line2}
                   </button>
                 </div>
-                <strong className="cart-price">{money(item.quantity * price)}</strong>
+                {cart.pricingApproved && (
+                  <strong className="cart-price">{money(item.quantity * price)}</strong>
+                )}
               </article>
             ))}
-            <p style={{ fontSize: 11, marginTop: 20 }}>
-              Each design includes exactly two text lines and one illustration. Renderings are
-              illustrative and await validated production geometry.
+            <p style={{ fontSize: 13, marginTop: 20 }}>
+              Check each name, illustration, color, and quantity. Designs are saved in this browser.
             </p>
             <Link href="/design" className="text-link">
-              Add another little detail →
+              Create another tag →
             </Link>
           </div>
           <aside className="cart-summary">
-            <h2>A little garden goodness.</h2>
+            <h2>Your selection</h2>
             <div className="summary-row">
               <span>
                 {count} personalized {count === 1 ? 'tag' : 'tags'}
               </span>
-              <span>{money(subtotal)}</span>
+              <span>{cart.pricingApproved ? money(subtotal) : 'Price to be confirmed'}</span>
             </div>
             <div className="summary-row">
               <span>Shipping & tax</span>
@@ -92,14 +96,14 @@ export default function Cart() {
             </div>
             <div className="summary-row summary-total">
               <span>Subtotal</span>
-              <span>{money(subtotal)}</span>
+              <span>{cart.pricingApproved ? money(subtotal) : 'Price to be confirmed'}</span>
             </div>
             <Link className="button primary full" href="/checkout">
-              Review checkout ↗
+              Review your designs →
             </Link>
             <p>
-              Development pricing is provisional. Ordering opens after manufacturing, pricing, and
-              policy approval. Your designs stay saved in this browser.
+              Ordering opens soon. Final pricing and color availability will be confirmed before you
+              pay.
             </p>
           </aside>
         </div>

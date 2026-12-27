@@ -4,8 +4,9 @@ import Link from 'next/link';
 import { LockKeyhole } from 'lucide-react';
 import { PageHeading } from '@/components/page-heading';
 import { useCart } from '@/components/cart-provider';
+import { getDesignColors } from '@/lib/design';
 export default function Checkout() {
-  const { items, ready, subtotal } = useCart();
+  const { items, ready, subtotal, pricingApproved } = useCart();
   const [enabled, setEnabled] = useState(false),
     [checked, setChecked] = useState(false),
     [busy, setBusy] = useState(false),
@@ -23,14 +24,14 @@ export default function Checkout() {
   }, []);
   return (
     <>
-      <PageHeading eyebrow="ONE LAST LOOK" title="Made personal. Checked carefully.">
-        Review the details before your design makes its way to the workbench.
+      <PageHeading title="Review your garden tags">
+        Check your names, colors, and quantities before ordering.
       </PageHeading>
       <div className="checkout-layout">
         {ready && !items.length ? (
           <div className="empty-state">
             <h2>Your bag is empty.</h2>
-            <p>Start with a little design of your own.</p>
+            <p>Create a personalized tag to get started.</p>
             <Link href="/design" className="button primary">
               Design a tag ↗
             </Link>
@@ -42,22 +43,27 @@ export default function Checkout() {
               <div className="summary-row" key={item.id}>
                 <span>
                   {item.design.line1} / {item.design.line2}
+                  <small className="checkout-color-description">
+                    {getDesignColors(item.design).base.name} plaque ·{' '}
+                    {getDesignColors(item.design).detail.name} lettering
+                  </small>
                 </span>
                 <span>× {item.quantity}</span>
               </div>
             ))}
             <div className="summary-row summary-total">
               <span>Items subtotal</span>
-              <span>${(subtotal / 100).toFixed(2)}</span>
+              <span>
+                {pricingApproved ? `$${(subtotal / 100).toFixed(2)}` : 'Price to be confirmed'}
+              </span>
             </div>
-            <p>Shipping and any applicable taxes are shown in Stripe Checkout before payment.</p>
+            <p>Your final total, including shipping and any tax, will be shown before payment.</p>
             {checked && !enabled && (
               <div className="notice notice-warning" role="status">
-                <strong>We’re getting the workbench ready.</strong>
+                <strong>Ordering opens soon.</strong>
                 <br />
-                The shop is not accepting payments yet. Final pricing, validated manufacturing
-                assets, and payment configuration need approval. Your saved designs are still in
-                your bag.
+                Your designs are saved. We are not accepting payment yet. Please return when
+                ordering opens to confirm pricing and color availability.
               </div>
             )}
             <form

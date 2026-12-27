@@ -8,7 +8,7 @@ The initial `/workspace` inventory contained no owner-provided CAD, STEP, STL, 3
 
 - LuLu wordmark and botanical mark: original vector/typographic composition created for this project.
 - Botanical illustration library: original simplified vector paths created for this project; stylized category illustrations, not scientific identification plates.
-- Product marker SVG: original development rendering derived from the supplied front dimensions and physical palette. It is not an approved CAD model or a validated printing file.
+- Product marker SVG: original development rendering derived from the supplied front dimensions. Version 1 preserves the initial black/yellow palette and layout; version 2 adds larger text and customer-requested PETG color references. It is not an approved CAD model or a validated printing file.
 - Editorial decorations: original SVG/CSS artwork, where used.
 
 The application does not incorporate fabricated customer reviews, unverified certifications, the owner's biography, or an invented business address. No AI inference service is used during checkout.
@@ -16,6 +16,8 @@ The application does not incorporate fabricated customer reviews, unverified cer
 ## Product specifications supplied by the owner
 
 95 × 45 mm plaque; 5.0 mm base; 0.8 mm raised features; 5.8 mm overall thickness; arched upper silhouette; rounded corners; raised perimeter border; black PETG base and yellow PETG text/border/illustration; two-color FDM; Bambu Lab H2S. Digital reference colors are `#000000` and `#FFD600`.
+
+A later customer direction expanded customization to other available PETG colors and larger, more prominent lettering. Version 2 records requested base/detail colors while retaining the original black/yellow option. Curated color swatches and pairings are screen references, not a verified filament inventory. Physical availability and material-specific print results still require confirmation.
 
 The supplied 2.8 mm staple diameter, 30 mm staple outside width, 3.2 mm channel width, and 3.0 mm channel depth are reference metadata only. They are insufficient to reconstruct the concealed rear mounting system. Coupon E CAD remains the required source of truth.
 

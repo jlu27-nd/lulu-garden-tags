@@ -7,11 +7,11 @@ import { getSettings } from '@/lib/server/settings';
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: {
-    default: 'LuLu Garden Tags | A beautiful place for every plant name',
+    default: 'LuLu Garden Tags | Personalized garden markers',
     template: '%s | LuLu Garden Tags',
   },
   description:
-    'Thoughtfully designed, customizable botanical garden markers. Two lines, a botanical illustration, and a little personality for your garden.',
+    'Personalized PETG garden tags with raised lettering. Choose two text lines, a botanical illustration, and your own plaque and lettering colors.',
   robots: { index: false, follow: false },
 };
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

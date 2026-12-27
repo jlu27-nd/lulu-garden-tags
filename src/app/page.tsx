@@ -1,318 +1,232 @@
 import Link from 'next/link';
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Leaf,
-  Sun,
-  Eye,
-  Heart,
-  Ruler,
-  PencilLine,
-  PackageCheck,
-  Flower2,
-} from 'lucide-react';
-import { GardenScene, BotanicalBranch } from '@/components/garden-scene';
-import { FaqList } from '@/components/faq-list';
+import { ArrowRight } from 'lucide-react';
+import { ProductPortrait } from '@/components/product-portrait';
 import { TagPreview } from '@/components/tag-preview';
-import { defaultDesign } from '@/lib/design';
+import { defaultDesign, COLOR_PALETTES } from '@/lib/design';
 import { getSettings } from '@/lib/server/settings';
+import { FaqList } from '@/components/faq-list';
+import { Sprig } from '@/components/brand';
 export default async function Home() {
   const settings = await getSettings();
+  const forest = COLOR_PALETTES.find((p) => p.id === 'forest-ivory') ?? COLOR_PALETTES[0];
+  const ivory = COLOR_PALETTES.find((p) => p.id === 'ivory-forest') ?? COLOR_PALETTES[0];
   return (
     <>
-      <section className="hero section-shell">
-        <div className="hero-copy">
-          <div className="eyebrow">
-            <span /> SMALL TAGS. DEEP ROOTS.
-          </div>
+      <section className="shop-hero section-shell">
+        <div className="shop-hero-copy">
+          <p className="product-category">Personalized garden markers</p>
           <h1>
-            Every plant has <br />a name.
-            <br />
-            <em>
-              Make it feel <br />
-              at home.
-            </em>
+            Remember <br />
+            every plant.
           </h1>
-          <p>
-            Beautifully personal garden markers.
-            <br />
-            Thoughtfully designed for the things you grow.
+          <p className="hero-description">
+            Give your plants a name you can read. Custom garden tags with raised lettering, a
+            botanical illustration, and colors chosen by you.
           </p>
-          <Link className="button primary" href="/design">
-            Design your tag <ArrowUpRight size={18} />
-          </Link>
-          <div className="hero-footnote">
-            <Leaf size={16} />
-            <span>Your plant. Your words. A little LuLu.</span>
-          </div>
-        </div>
-        <div className="hero-art">
-          <GardenScene />
-          <div className="hero-art-note">
-            <span>A PLACE FOR EVERY PLANT</span>
-            <span>And a story behind every name.</span>
-          </div>
-        </div>
-      </section>
-      <div className="benefit-strip">
-        <span>
-          <PencilLine />
-          Made personal
-        </span>
-        <span>
-          <Sun />
-          Designed for the outdoors
-        </span>
-        <span>
-          <Eye />
-          High-contrast by design
-        </span>
-        <span>
-          <Heart />
-          Family operated
-        </span>
-      </div>
-      <section className="section-shell introduction">
-        <div className="section-kicker">GROW A GARDEN THAT’S YOURS</div>
-        <h2>
-          A little marker.
-          <br />
-          <em>A meaningful detail.</em>
-        </h2>
-        <p>
-          For the conifer you searched years to find. The rose from someone special. Or the basil
-          you’re still getting to know. Give every plant a beautiful place in the garden.
-        </p>
-        <Link className="text-link" href="/shop">
-          Meet your new garden companions <ArrowRight size={17} />
-        </Link>
-      </section>
-      <section className="section-shell collection-section">
-        <div className="section-heading">
-          <div>
-            <div className="eyebrow">THOUGHTFULLY SIMPLE</div>
-            <h2>
-              One beautiful tag.
-              <br />
-              <em>Endless possibilities.</em>
-            </h2>
-          </div>
-          <p>
-            Two lines of your words. One botanical detail.
-            <br />
-            Something entirely your own.
-          </p>
-        </div>
-        <div className="product-grid">
-          {[
-            {
-              title: 'For your collection',
-              sub: 'The names worth knowing.',
-              line1: 'Abies concolor',
-              line2: 'White fir',
-              illustrationId: 'fir',
-              className: 'product-sage',
-            },
-            {
-              title: 'For your everyday favorites',
-              sub: 'A little order in the growing.',
-              line1: 'Salvia rosmarinus',
-              line2: 'Kitchen rosemary',
-              illustrationId: 'herb',
-              className: 'product-sand',
-            },
-            {
-              title: 'For the memories',
-              sub: 'A story that keeps on growing.',
-              line1: 'Rosa',
-              line2: 'For Grandma',
-              illustrationId: 'rose',
-              className: 'product-blush',
-            },
-          ].map((p) => (
-            <Link
-              href={`/design?illustration=${p.illustrationId}`}
-              className="product-card"
-              key={p.title}
-            >
-              <div className={`product-art ${p.className}`}>
-                <BotanicalBranch className="product-leaf" />
-                <TagPreview
-                  design={{
-                    ...defaultDesign,
-                    line1: p.line1,
-                    line2: p.line2,
-                    illustrationId: p.illustrationId,
-                  }}
-                />
-                <span className="product-art-label">ILLUSTRATIVE RENDERING</span>
-              </div>
-              <div className="product-info">
-                <div>
-                  <h3>{p.title}</h3>
-                  <p>{p.sub}</p>
-                </div>
-                <ArrowUpRight size={22} />
-              </div>
+          <div className="hero-purchase">
+            <Link className="button primary" href="/design">
+              Create your garden tag <ArrowRight size={18} />
             </Link>
-          ))}
-        </div>
-        <p className="price-note">
-          Personalized botanical tag · ${(settings.unitPriceCents / 100).toFixed(2)}
-          {settings.pricingApproved
-            ? ' per tag'
-            : ' development price · final pricing to be confirmed'}
-        </p>
-      </section>
-      <section className="how-section">
-        <div className="section-shell">
-          <div className="section-heading">
+            <span>
+              {settings.pricingApproved
+                ? `$${(settings.unitPriceCents / 100).toFixed(2)} per personalized tag`
+                : 'Design yours now · ordering opens soon'}
+            </span>
+          </div>
+          <dl className="hero-facts">
             <div>
-              <div className="eyebrow">A FEW LITTLE STEPS</div>
-              <h2>
-                From your imagination
-                <br />
-                <em>to your garden.</em>
-              </h2>
+              <dt>Personalization</dt>
+              <dd>Two lines of your text</dd>
             </div>
-            <Link className="text-link" href="/how-it-works">
-              See how it works <ArrowRight size={17} />
+            <div>
+              <dt>Material</dt>
+              <dd>Two-color PETG</dd>
+            </div>
+            <div>
+              <dt>Size</dt>
+              <dd>95 × 45 mm</dd>
+            </div>
+          </dl>
+        </div>
+        <ProductPortrait />
+      </section>
+      <section className="name-section section-shell" aria-labelledby="names-heading">
+        <div className="name-section-heading">
+          <h2 id="names-heading">
+            The right name. <br />
+            In your own words.
+          </h2>
+          <p>
+            Keep the botanical name for your collection. Use a familiar name for visitors. Or
+            dedicate a plant to someone you love. Both lines are yours to choose.
+          </p>
+        </div>
+        <div className="name-examples">
+          <figure>
+            <div className="example-tag example-dark">
+              <TagPreview
+                design={{
+                  ...defaultDesign,
+                  illustrationId: 'maple',
+                  line1: 'Acer palmatum',
+                  line2: 'Japanese maple',
+                  colors: { base: forest.base, detail: forest.detail },
+                }}
+              />
+            </div>
+            <figcaption>
+              <strong>Botanical & common names</strong>
+              <span>For a collection you can identify and share.</span>
+            </figcaption>
+          </figure>
+          <figure>
+            <div className="example-tag example-light">
+              <TagPreview
+                design={{
+                  ...defaultDesign,
+                  illustrationId: 'rose',
+                  line1: 'Rosa ‘Peace’',
+                  line2: 'For Mum',
+                  italicLine1: true,
+                  colors: { base: ivory.base, detail: ivory.detail },
+                }}
+              />
+            </div>
+            <figcaption>
+              <strong>Names with a personal meaning</strong>
+              <span>Cultivars, nicknames, or a dedication.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section className="tag-details-section" id="tag-details">
+        <div className="section-shell tag-details-grid">
+          <div className="tag-detail-heading">
+            <p className="product-category">The garden tag, up close</p>
+            <h2>Easy to read among the plants.</h2>
+            <Link href="/products/personalized-garden-tag" className="text-link">
+              View the tag details <ArrowRight size={17} />
             </Link>
           </div>
-          <div className="steps-grid">
-            {[
-              [
-                '01',
-                PencilLine,
-                'Make it yours',
-                'Find your plant, add a personal touch, and choose a botanical illustration.',
-              ],
-              [
-                '02',
-                Eye,
-                'See your vision',
-                'Watch your design come to life. Check every name and detail in your live preview.',
-              ],
-              [
-                '03',
-                PackageCheck,
-                'Give it a home',
-                'After production approval, your marker is made to order and sent to your garden.',
-              ],
-            ].map(([n, Icon, title, description]) => {
-              const I = Icon as typeof PencilLine;
-              return (
-                <div className="step" key={String(n)}>
-                  <div className="step-top">
-                    <span>{String(n)}</span>
-                    <I size={28} strokeWidth={1.3} />
-                  </div>
-                  <h3>{String(title)}</h3>
-                  <p>{String(description)}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-      <section className="section-shell details-section">
-        <div className="detail-art">
-          <div className="detail-drawing">
-            <TagPreview design={defaultDesign} />
-            <div className="dimension-rule">
-              <span />
-              95 mm
-              <span />
+          <dl className="detail-definitions">
+            <div>
+              <dt>Raised, legible lettering</dt>
+              <dd>
+                Names sit above the surface. Choose a contrasting color pair to make them stand out
+                against the plaque.
+              </dd>
             </div>
+            <div>
+              <dt>A compact, arched plaque</dt>
+              <dd>
+                95 mm wide and 45 mm high, with rounded corners and a raised border. The overall
+                thickness is 5.8 mm.
+              </dd>
+            </div>
+            <div>
+              <dt>PETG for garden use</dt>
+              <dd>
+                3D-printed in PETG, with separate colors for the base and raised details. The
+                lettering is part of the printed design.
+              </dd>
+            </div>
+            <div>
+              <dt>Concealed mounting</dt>
+              <dd>
+                The rear mounting recess is designed for a garden staple, leaving the front free of
+                visible fasteners.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <section className="color-editorial section-shell" id="colors">
+        <div
+          className="color-editorial-art"
+          aria-label="Examples of forest green and ivory garden tags"
+        >
+          <div className="color-stack-tag stack-one">
+            <TagPreview
+              design={{
+                ...defaultDesign,
+                line1: 'Salvia',
+                line2: 'Kitchen sage',
+                illustrationId: 'herb',
+                colors: { base: forest.base, detail: forest.detail },
+              }}
+            />
           </div>
-          <div className="detail-label">GOOD DESIGN IS IN THE DETAILS.</div>
+          <div className="color-stack-tag stack-two">
+            <TagPreview
+              design={{
+                ...defaultDesign,
+                line1: 'Lavandula',
+                line2: 'Lavender',
+                illustrationId: 'flower',
+                colors: { base: ivory.base, detail: ivory.detail },
+              }}
+            />
+          </div>
+          <div className="color-material-note">Color combinations shown for inspiration.</div>
         </div>
-        <div className="detail-copy">
-          <div className="eyebrow">EASY TO READ. EASY TO LOVE.</div>
-          <h2>
-            Little details.
-            <br />
-            <em>Thoughtful design.</em>
-          </h2>
+        <div className="color-editorial-copy">
+          <p className="product-category">Plaque & raised details</p>
+          <h2>Choose colors for your garden.</h2>
           <p>
-            Distinctive yellow lettering on a black plaque makes each name stand out. An arched
-            shape, raised details, and concealed mounting keep the focus on your plants.
+            Choose a color for the plaque and another for the lettering, border, and illustration.
+            Keep one combination throughout your garden, or use color to distinguish different beds
+            and collections.
           </p>
-          <ul className="feature-list">
-            <li>
-              <Eye />
-              <div>
-                <strong>Clarity comes first</strong>
-                <span>High contrast, legible text, and an optional common-name display.</span>
-              </div>
-            </li>
-            <li>
-              <Ruler />
-              <div>
-                <strong>Room for what matters</strong>
-                <span>95 × 45 mm, with exactly two lines and one botanical illustration.</span>
-              </div>
-            </li>
-            <li>
-              <Leaf />
-              <div>
-                <strong>Designed with the garden in mind</strong>
-                <span>Two-color PETG construction with a raised border and lettering.</span>
-              </div>
-            </li>
-          </ul>
-          <Link href="/products/personalized-garden-tag" className="text-link">
-            A closer look at the tag <ArrowRight size={17} />
+          <p>
+            Any available PETG color can be requested. Start with a suggested pairing or enter a
+            particular shade in the designer.
+          </p>
+          <Link className="button outline" href="/design?palette=forest-ivory">
+            Choose your colors <ArrowRight size={17} />
           </Link>
+          <p className="color-availability">
+            We confirm color availability before production. Screen colors are a guide to the
+            finished material.
+          </p>
         </div>
       </section>
-      <section className="story-band">
-        <BotanicalBranch className="story-branch" />
-        <div className="section-shell story-content">
-          <div className="eyebrow">FROM OUR FAMILY TO YOUR GARDEN</div>
-          <h2>
-            For the love
-            <br />
-            of <em>growing things.</em>
-          </h2>
-          <p>{settings.businessStory}</p>
-          <Link className="button light" href="/about">
-            A little about LuLu <ArrowUpRight size={17} />
-          </Link>
-        </div>
-      </section>
-      <section className="section-shell club-section">
-        <Flower2 size={45} strokeWidth={1} />
+      <section className="collection-note section-shell">
+        <Sprig />
         <div>
-          <div className="eyebrow">GARDENS GROW BETTER TOGETHER</div>
-          <h2>A whole garden in mind?</h2>
+          <h2>Labeling a whole collection?</h2>
           <p>
-            Garden clubs, nurseries, collections, and community spaces. <br />
-            Let’s find a personal touch for every plant.
+            For garden clubs, nurseries, botanical collections, and shared spaces. Tell us how many
+            tags you need and the names you have in mind.
           </p>
         </div>
-        <Link href="/bulk-orders" className="button outline">
-          Let’s talk bulk orders <ArrowUpRight size={17} />
+        <Link className="text-link" href="/bulk-orders">
+          Discuss a larger order <ArrowRight size={17} />
         </Link>
       </section>
-      <section className="section-shell home-faq">
+      <section className="buying-questions section-shell">
         <div>
-          <div className="eyebrow">A LITTLE MORE TO KNOW</div>
-          <h2>
-            Good questions.
-            <br />
-            <em>Thoughtful answers.</em>
-          </h2>
-          <Link className="text-link" href="/faq">
-            All your questions, answered <ArrowRight size={17} />
+          <h2>Before you choose.</h2>
+          <p>Practical answers about names, colors, and ordering.</p>
+          <Link href="/faq" className="text-link">
+            All questions <ArrowRight size={16} />
           </Link>
         </div>
         <FaqList limit={4} />
       </section>
-      <div className="development-note">
-        Design preview · Ordering opens after pricing and manufacturing approval. Product renderings
-        are illustrative; validated CAD assets have not yet been supplied.
-      </div>
+      <section className="closing-invitation">
+        <div className="section-shell closing-inner">
+          <div>
+            <h2>Start with a plant you love.</h2>
+            <p>
+              Enter its name, choose your colors, and check the live preview. Save your design when
+              you’re happy with it.
+            </p>
+          </div>
+          <Link href="/design" className="button light">
+            Create your garden tag <ArrowRight size={18} />
+          </Link>
+        </div>
+      </section>
     </>
   );
 }

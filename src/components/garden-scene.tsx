@@ -1,5 +1,3 @@
-import { TagPreview } from './tag-preview';
-import { defaultDesign } from '@/lib/design';
 export function BotanicalBranch({ className = '' }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 280 520" fill="none" aria-hidden="true">
@@ -29,33 +27,5 @@ export function BotanicalBranch({ className = '' }: { className?: string }) {
         );
       })}
     </svg>
-  );
-}
-export function GardenScene({ small = false }: { small?: boolean }) {
-  return (
-    <div
-      className={`garden-scene ${small ? 'scene-small' : ''}`}
-      role="img"
-      aria-label="Original illustrative rendering of a black and yellow White fir garden tag among green botanical foliage"
-    >
-      <div className="garden-light" />
-      <BotanicalBranch className="garden-branch branch-one" />
-      <BotanicalBranch className="garden-branch branch-two" />
-      <BotanicalBranch className="garden-branch branch-three" />
-      <BotanicalBranch className="garden-branch branch-four" />
-      <div className="garden-stone" />
-      <div className="garden-staple" />
-      <div className="scene-tag">
-        <TagPreview design={defaultDesign} />
-      </div>
-      <div className="scene-caption">
-        <span className="tiny-dot" /> ORIGINAL PRODUCT RENDERING
-      </div>
-      <div className="scene-coordinate">
-        95 × 45 mm
-        <br />
-        <span>Made to be noticed.</span>
-      </div>
-    </div>
   );
 }

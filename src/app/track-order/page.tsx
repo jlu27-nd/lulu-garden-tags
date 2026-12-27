@@ -16,7 +16,7 @@ export default function TrackOrder() {
     [busy, setBusy] = useState(false);
   return (
     <>
-      <PageHeading eyebrow="ON ITS WAY TO YOUR GARDEN" title="A little update on your order.">
+      <PageHeading title="Track your order">
         Enter the reference from your order confirmation and the email you used at checkout.
       </PageHeading>
       <div className="checkout-layout">

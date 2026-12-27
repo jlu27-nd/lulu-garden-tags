@@ -38,10 +38,13 @@ export function InquiryForm({
           const result = await response.json();
           setStatus({
             ok: response.ok,
-            message:
-              result.message ||
-              result.error ||
-              'Your inquiry could not be saved. Please try again.',
+            message: result.development
+              ? 'Your sample inquiry was saved for this preview. It was not sent to LuLu.'
+              : response.status === 503
+                ? 'Our inquiry desk is not open yet. Please check back soon.'
+                : result.message ||
+                  result.error ||
+                  'We couldn’t send your inquiry. Please try again.',
           });
           if (response.ok) form.reset();
         } catch {
@@ -56,22 +59,19 @@ export function InquiryForm({
     >
       {!available && (
         <div className="notice notice-warning" role="status">
-          Our inquiry form is being prepared. Please check back soon.
+          Our inquiry desk is opening soon. Please check back to send a message.
         </div>
       )}
       {development && (
         <div className="notice">
-          Development preview: submissions are saved on this test workspace and are not sent to the
-          business.
+          You’re trying a preview of the inquiry form. Messages entered here are not sent to LuLu.
         </div>
       )}
       <fieldset
         disabled={!available || busy}
         style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}
       >
-        <h2>
-          {kind === 'bulk' ? 'Tell us about your garden.' : 'A little hello goes a long way.'}
-        </h2>
+        <h2>{kind === 'bulk' ? 'Tell us about your collection' : 'Send an inquiry'}</h2>
         <div className="field">
           <label htmlFor="inquiry-name">Your name</label>
           <input
@@ -126,15 +126,18 @@ export function InquiryForm({
           <input id="website" name="website" tabIndex={-1} autoComplete="off" />
         </div>
         <p>
-          By sending this form, you agree that LuLu can use these details to respond to your
-          inquiry. See our{' '}
+          LuLu uses the details you share to respond to your inquiry. See our{' '}
           <a href="/privacy" className="text-link">
             privacy policy
           </a>
           .
         </p>
         <button className="button primary full" disabled={busy}>
-          {busy ? 'Saving your inquiry…' : 'Send your inquiry ↗'}
+          {busy
+            ? 'Sending your inquiry…'
+            : development
+              ? 'Try the inquiry form ↗'
+              : 'Send your inquiry ↗'}
         </button>
       </fieldset>
       {status && (

@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "line1": "Abies concolor",
+  "line2": "White fir",
+  "italicLine1": true,
+  "illustrationId": "fir",
+  "illustrationSnapshot": {
+    "id": "fir",
+    "label": "Fir",
+    "category": "Conifer",
+    "paths": [
+      "M50 90V12",
+      "M50 34L41.25 19M50 34L58.75 19",
+      "M50 44L36.875 29M50 44L63.125 29",
+      "M50 54L32.5 39M50 54L67.5 39",
+      "M50 64L28.125 49M50 64L71.875 49",
+      "M50 74L23.75 59M50 74L76.25 59",
+      "M50 84L19.375 69M50 84L80.625 69"
+    ]
+  },
+  "quoteFormatting": false,
+  "taxonomy": {
+    "originalInput": "Abies concolor",
+    "scientificName": "Abies concolor",
+    "acceptedName": "Abies concolor",
+    "genus": "Abies",
+    "specificEpithet": "concolor",
+    "family": "Pinaceae",
+    "taxonId": "",
+    "source": "manual",
+    "confidence": null,
+    "status": "unverified"
+  }
+}

@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { ShoppingBag, Menu, X, ArrowUpRight } from 'lucide-react';
+import { ShoppingBag, Menu, X } from 'lucide-react';
 import { Brand } from './brand';
 import { useCart } from './cart-provider';
 export function Header() {
@@ -12,16 +12,23 @@ export function Header() {
   return (
     <>
       <div className="announcement">
-        Thoughtfully made. Personally yours. <span>A little love for every garden.</span>
+        <div>
+          <span>Family-operated garden tag makers</span>
+          <Link href="/design">Personalize your text & colors</Link>
+        </div>
       </div>
       <header className="site-header">
         <div className="nav-wrap">
           <Brand />
-          <nav aria-label="Main navigation" className={open ? 'main-nav is-open' : 'main-nav'}>
+          <nav
+            id="main-navigation"
+            aria-label="Main navigation"
+            className={open ? 'main-nav is-open' : 'main-nav'}
+          >
             {[
-              ['/shop', 'The collection'],
-              ['/how-it-works', 'How it works'],
-              ['/about', 'Our story'],
+              ['/shop', 'Garden tags'],
+              ['/how-it-works', 'How to customize'],
+              ['/bulk-orders', 'Clubs & collections'],
             ].map(([href, label]) => (
               <Link
                 href={href}
@@ -35,7 +42,7 @@ export function Header() {
           </nav>
           <div className="nav-actions">
             <Link className="nav-design" href="/design">
-              Design your tag <ArrowUpRight size={15} />
+              Create a tag
             </Link>
             <Link className="cart-link" href="/cart" aria-label={`Shopping bag, ${count} items`}>
               <ShoppingBag size={21} />
@@ -44,6 +51,7 @@ export function Header() {
             <button
               className="menu-toggle icon-button"
               aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-controls="main-navigation"
               aria-expanded={open}
               onClick={() => setOpen(!open)}
             >

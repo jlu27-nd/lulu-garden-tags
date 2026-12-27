@@ -1,47 +1,54 @@
 import Link from 'next/link';
-import { GardenScene } from '@/components/garden-scene';
+import { ArrowRight } from 'lucide-react';
+import { ProductPortrait } from '@/components/product-portrait';
 import { FaqList } from '@/components/faq-list';
 import { getSettings } from '@/lib/server/settings';
 export const metadata = { title: 'Personalized botanical garden tag' };
 const specs = [
-  ['Plaque size', '95 × 45 mm'],
-  ['Base / raised detail', '5.0 mm / 0.8 mm'],
+  ['Plaque size', '95 × 45 mm (about 3¾ × 1¾ in)'],
   ['Overall thickness', '5.8 mm'],
-  ['Material specification', 'Two-color PETG'],
-  ['Base / text / border', 'Black / Yellow / Yellow'],
-  ['Mounting standard', 'Validated Coupon E (asset required)'],
-  ['Printer specification', 'Bambu Lab H2S'],
+  ['Lettering & border', 'Raised 0.8 mm'],
+  ['Material', 'Two-color PETG'],
+  ['Personalization', 'Two text lines + one illustration'],
+  ['Colors', 'Any available PETG colors'],
+  ['Mounting', 'Concealed rear recess for a garden staple'],
 ];
 export default async function Product() {
   const settings = await getSettings();
   return (
     <>
       <div className="section-shell breadcrumbs">
-        <Link href="/shop">The collection</Link> / Personalized botanical tag
+        <Link href="/shop">Garden tags</Link> / Personalized botanical tag
       </div>
       <section className="section-shell product-detail">
-        <GardenScene />
-        <div>
-          <div className="eyebrow">SMALL TAG. PERSONAL STORY.</div>
+        <ProductPortrait />
+        <div className="product-detail-copy">
+          <p className="product-category">LuLu Garden Tags</p>
           <h1>
-            Your personalized
+            Personalized
             <br />
-            <em>garden tag.</em>
+            botanical tag.
           </h1>
           <p>
-            Your favorite plant deserves a place of its own. Add a scientific or common name, a
-            personal second line, and a stylized illustration to create a marker that feels right at
-            home.
+            A plant label you can make your own, with prominent raised lettering and a matching
+            botanical illustration. Choose a common or scientific name, add a second line, and set
+            the plaque and detail colors.
           </p>
-          <p>
-            <strong>${(settings.unitPriceCents / 100).toFixed(2)}</strong> per tag
-            {!settings.pricingApproved && ' · provisional development price'}
-          </p>
+          {settings.pricingApproved && (
+            <p>
+              <strong>${(settings.unitPriceCents / 100).toFixed(2)}</strong> per personalized tag
+            </p>
+          )}
           <Link href="/design" className="button primary">
-            Design your tag ↗
+            Create your garden tag <ArrowRight size={17} />
           </Link>
+          {!settings.pricingApproved && (
+            <p className="order-availability">
+              Ordering opens soon. Save your design in the meantime.
+            </p>
+          )}
           <table className="spec-table">
-            <caption className="sr-only">Initial product manufacturing specifications</caption>
+            <caption className="sr-only">Garden tag product details</caption>
             <tbody>
               {specs.map(([k, v]) => (
                 <tr key={k}>
@@ -51,15 +58,19 @@ export default async function Product() {
               ))}
             </tbody>
           </table>
-          <p className="notice">
-            This is an illustrative rendering. Original CAD geometry, mounting assets, print
-            settings, and product photographs are required for production approval.
+          <p>
+            For easier reading, choose contrasting plaque and lettering colors. A common name can
+            appear in upright type on the first line.
+          </p>
+          <p className="order-availability">
+            Color and mounting hardware availability will be confirmed before ordering. Product
+            illustrations show the design; screen colors may differ from PETG.
           </p>
         </div>
       </section>
-      <section className="section-shell" style={{ paddingBottom: 70 }}>
-        <h2>A little more to know.</h2>
-        <FaqList limit={3} />
+      <section className="section-shell product-page-faq">
+        <h2>Choosing your tag</h2>
+        <FaqList limit={4} />
       </section>
     </>
   );

@@ -17,7 +17,8 @@ The code also hard-locks commerce with `VALIDATED_RENDERER_AVAILABLE=false`. An 
 Keep commerce disabled until every gate is reviewed:
 
 - Import and preserve the validated Coupon E CAD and approved manufacturing assets. Record their source, version, and checksum. Do not approve the current conceptual rendering as production geometry.
-- Obtain the rest of the manufacturing brief, including nozzle, minimum printable feature sizes, font approval, and tested text-fit limits.
+- Obtain the rest of the manufacturing brief, including nozzle, minimum printable feature sizes, font approval, and tested text-fit limits. Validate the larger version-2 lettering separately; do not assume the original version-1 layout is its production approval.
+- Confirm requested PETG colors against actual filament availability and material-specific print checks. Reference swatches and custom names do not represent stocked inventory.
 - Approve pricing, shipping charges, operating currency, supported destinations, production lead times, returns, privacy terms, business address, and contact email.
 - Configure Supabase, run the migration, establish an operator account and admin role, and verify row-level security with a non-admin account.
 - Configure Stripe test mode, the signature-verified webhook, and tax settings. Complete successful, failed, delayed, and replayed event tests before enabling live keys.
@@ -39,7 +40,7 @@ Keep commerce disabled until every gate is reviewed:
 
 ## Daily operator workflow
 
-Review new paid orders in the admin queue. Inspect the exact stored two-line text and selected illustration before manufacturing. Keep unverified taxonomy visible and preserve the customer's chosen text. A species synonym must not cause a silent name change.
+Review new paid orders in the admin queue. Inspect the exact stored two-line text, selected illustration, and base/detail color requests before manufacturing. Keep unverified taxonomy visible and preserve the customer's chosen text. A species synonym must not cause a silent name change.
 
 Only move eligible paid orders through the supported production statuses. Retain the approved design snapshot and source geometry version used for each batch. Do not print from a conceptual SVG alone.
 
@@ -48,6 +49,26 @@ After quality control, obtain shipping rates, purchase a label deliberately, and
 `vercel.json` schedules email processing hourly and tracking refresh every six hours. Vercel Cron runs only on production deployments, so the initial preview does not execute these schedules. Configure `CRON_SECRET` in the production environment before release; Vercel includes it automatically as `Authorization: Bearer <CRON_SECRET>`. Missing authentication/provider setup fails closed. No secret is stored in the schedule definition or source repository.
 
 Review email outbox failures. Provider outages should be retried through the supported admin operation after checking the last error; do not mark messages sent manually merely to clear a queue.
+
+## Understanding color requests on an order
+
+The authoritative per-item design is `order_items.design`. Version 2 includes `colors.base` and `colors.detail`; each has the customer’s exact `name`, six-digit `hex`, and `kind` (`reference` or `custom`). Detail color is used for the lettering, border, and botanical illustration. Version-1 items preserve the original Black `#000000` base and Yellow `#FFD600` details without modifying their saved configuration.
+
+Checkout additionally calls `manufacturingColorRequests` and stores an order-level summary in `orders.manufacturing_spec.colorRequests`:
+
+| Field           | Meaning                                                                                      |
+| --------------- | -------------------------------------------------------------------------------------------- |
+| `itemIndex`     | Zero-based position in the original checkout request; this is not an order-item database ID. |
+| `designVersion` | The renderer version used by this design.                                                    |
+| `quantity`      | Number of tags requested with this design.                                                   |
+| `material`      | `PETG`.                                                                                      |
+| `base`          | Exact requested base `name`, `hex`, and `kind`.                                              |
+| `raised`        | Exact requested detail `name`, `hex`, and `kind`.                                            |
+| `availability`  | Always `requires_confirmation` in this release.                                              |
+
+For example, a requested base named “My sea-green PETG” with `#1A6B62` remains distinct from the curated “Forest” reference. Do not substitute either its name or color without customer approval. Screen references are not a guarantee of an exact physical color match.
+
+The authenticated `/api/admin/orders` response includes the order-level manufacturing snapshot and each stored order-item design. The current admin queue shows wording and a downloadable SVG proof; it does not yet display a dedicated color-availability checklist or maintain filament stock. Inspect the stored per-item design for the exact names and references, and use its proof to review placement. Do not correlate items by the order of nested database results: `itemIndex` refers only to the original checkout request. Confirm filament availability separately before authorizing production. The global manufacturing launch interlock remains unchanged.
 
 ## Deployment and rollback
 

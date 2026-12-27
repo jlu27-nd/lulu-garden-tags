@@ -1,8 +1,10 @@
 # LuLu Garden Tags
 
-A Next.js App Router storefront and operations application for customizable botanical garden markers. The source includes a live SVG configurator, persistent browser cart, Supabase-backed commerce and administration, Stripe Checkout, GBIF taxonomy search, and shipping/email adapters.
+A Next.js App Router storefront and operations application for customizable botanical garden markers. The source includes a live SVG configurator with prominent two-line text and requested PETG base/detail colors, persistent browser cart, Supabase-backed commerce and administration, Stripe Checkout, GBIF taxonomy search, and shipping/email adapters.
 
-**This is a development release, not an approved manufacturing or commercial launch.** The supplied workspace contained no validated CAD, Coupon E geometry, 3MF, product photographs, or manufacturing proofs. Product renderings are labeled conceptual. Checkout remains unavailable until its required services and business approvals are configured. No payment or shipment is simulated as successful.
+**This is a development release, not an approved manufacturing or commercial launch.** The supplied workspace contained no validated CAD, Coupon E geometry, 3MF, product photographs, or manufacturing proofs. Product images are digital renderings of the proposed design. Checkout remains unavailable until a validated manufacturing renderer is integrated and its required services and business approvals are configured. Credentials or admin approval flags alone cannot enable this illustrative renderer for paid orders. No payment or shipment is simulated as successful.
+
+New designs use the version-2 renderer. Saved version-1 designs keep their original appearance. Color choices are preferences awaiting availability confirmation, not inventory claims.
 
 ## Local development
 
@@ -30,6 +32,7 @@ Never place private keys in `NEXT_PUBLIC_*` variables or commit `.env.local`.
 
 - [Architecture and boundaries](docs/ARCHITECTURE.md)
 - [Operator setup, launch gates, and deployment](docs/OPERATIONS.md)
+- [Versioned design engine and requested colors](docs/design-engine.md)
 - [Asset provenance and manufacturing limitations](docs/ASSET-PROVENANCE.md)
 - [Verified checks and external dependencies](docs/VALIDATION.md)
 

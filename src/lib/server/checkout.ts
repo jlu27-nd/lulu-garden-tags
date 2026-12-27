@@ -7,6 +7,7 @@ import { illustrationIds, getIllustration } from '@/lib/illustrations';
 import { database } from './db';
 import { commerceReady, getSettings } from './settings';
 import { ServiceError } from './http';
+import { manufacturingColorRequests } from './manufacturing-colors';
 export const checkoutSchema = z.object({
   items: z
     .array(z.object({ design: configSchema, quantity: z.number().int().min(1).max(100) }))
@@ -27,7 +28,7 @@ export async function createCheckout(input: z.infer<typeof checkoutSchema>) {
     )
   )
     throw new ServiceError(
-      'One or more design lines exceed the provisional legibility limit. Please review your cart.',
+      'One or more lines are too long to read comfortably. Please shorten them in your design.',
     );
   const settings = await getSettings();
   if (!commerceReady(settings))
@@ -109,7 +110,7 @@ export async function createCheckout(input: z.infer<typeof checkoutSchema>) {
       minStrokeMm: settings.minStrokeMm,
       printer: 'Bambu Lab H2S',
       mountingProfile: 'Coupon E',
-      palette: { base: '#000000', raised: '#FFD600' },
+      colorRequests: manufacturingColorRequests(input.items),
       baseThicknessMm: 5,
       raisedHeightMm: 0.8,
     },

@@ -6,6 +6,14 @@ One Next.js App Router application serves the storefront, customer customization
 
 Browser state is limited to cart drafts and immediate preview controls. The cart is not a source of truth for prices, payment status, production readiness, or shipment status. Server-side operations revalidate all submitted configurations and quantities.
 
+## Storefront design decisions
+
+- Product imagery, its color pairing, and its design action are kept together so the relationship is clear without scanning separate sections. Product links carry the selected palette into the designer.
+- The shared versioned renderer supplies the two-line tag used in product examples, the designer, the bag, and SVG proofs. Larger text stays the main visual element; the botanical illustration is secondary.
+- Customer copy focuses on decisions: wording, readable colors, dimensions, material, and ordering availability. Unapproved demonstration prices are not shown as selling prices, and internal setup requirements stay in operator documentation.
+- Enlarged design review uses a native modal `dialog`, including Escape dismissal and return of focus to the opening control. This supports keyboard review without adding an unrelated interaction pattern.
+- Palette combinations are color preferences and inspiration, not claims of available stock. Customer-defined names and screen references remain part of the saved design and require availability confirmation.
+
 ## Data and integrations
 
 Supabase PostgreSQL stores order snapshots, order items, operator settings, inquiries, production state, shipping records, and transactional outbox entries. Supabase Auth establishes administrator identity; trusted `app_metadata.role` is verified server-side. Row-level security and service-only operations protect customer and order data. Supabase Storage is intended for controlled assets and production documents; it must never replace the validated CAD source with an inferred model.
@@ -18,7 +26,9 @@ GBIF is a server-side taxonomy adapter with validated queries, caching, bounded 
 
 ## Manufacturing boundary
 
-The same versioned design configuration drives the SVG preview and development proof export. All selected vector paths, including built-in illustrations, are snapshotted with the design so later library edits do not alter an approved order. There is no STL or 3MF generation in this release. Exactly two text lines and one illustration are supported. Configuration snapshots must remain immutable after customer approval. The current front silhouette and typography rules are development approximations: no production-validated CAD, font, nozzle specification, or minimum printable stroke test was supplied. Text-fit estimation uses Arial-compatible heuristic widths and a provisional minimum 3.2 mm font size; it is not physical print validation.
+The same versioned design configuration drives the SVG preview and development proof export. All selected vector paths, including built-in illustrations, are snapshotted with the design so later library edits do not alter an approved order. There is no STL or 3MF generation in this release. Exactly two text lines and one illustration are supported. Configuration snapshots must remain immutable after customer approval. The current front silhouette and typography rules are development approximations: no production-validated CAD, font, nozzle specification, or minimum printable stroke test was supplied. Text-fit estimation uses Arial-compatible heuristic widths. New version-2 designs share a nominal text size up to 7.2 mm across both lines, bounded at 4.2 mm in a 61 mm text region. Legacy version-1 designs preserve their original layout, 3.2 mm minimum, and black/yellow colors. Neither version establishes physical print validation.
+
+Version 2 stores requested base and detail colors by name, exact hex reference, and reference/custom kind. The same values remain in each immutable `order_items.design` and in the order-level `manufacturing_spec.colorRequests` snapshot. Color requests are marked `requires_confirmation`; there is no filament inventory or automatic stock reservation. The detail color applies to the border, both text lines, and illustration.
 
 No rear mounting channel has been reconstructed. The physically validated Coupon E geometry must be imported unchanged, reviewed against the source model, and versioned before any manufacturing export can become production approved. A manufacturing state or successful SVG export does not prove a model is printable.
 

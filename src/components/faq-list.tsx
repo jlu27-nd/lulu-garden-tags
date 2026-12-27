@@ -1,27 +1,35 @@
 export const faqs = [
   [
-    'Can I put any plant name on my tag?',
-    'Yes. Search for a scientific name or enter your own. The second line is yours for a common name, cultivar, nickname, or memorial. We preserve your wording and show fit guidance before you add it to your bag.',
+    'What can I put on my tag?',
+    'Make both lines your own. Use a scientific or common plant name, then add a cultivar, nickname, memorial name, or another short detail. The preview helps you check the wording and fit before saving your design.',
+  ],
+  [
+    'Can I choose the colors?',
+    'Yes. Choose a PETG color for the plaque and another for the raised lettering, border, and illustration. Try a suggested pairing or request another shade. Color availability is confirmed before ordering; on-screen colors are a guide to the finished material.',
   ],
   [
     'What are the tags made from?',
-    'The specified design uses two-color FDM printing: a black PETG base with raised yellow lettering, border, and illustration. Each plaque is 95 × 45 mm. Final production release depends on approval of the original CAD model and print settings.',
+    'The garden marker design uses two-color, 3D-printed PETG with raised lettering and details. Each arched plaque measures 95 × 45 mm—small enough to sit among your plants, with room for two clear lines of text.',
   ],
   [
     'How does the tag stay in the garden?',
-    'The intended design uses a concealed rear recess for a 30 mm-wide garden staple. The original, physically validated Coupon E mounting geometry is required before manufacturing; the on-screen rear view is only a conceptual reference.',
+    'The plaque is designed to attach to a garden staple using a concealed rear mount, keeping the front focused on your plant’s name. Mounting and hardware options will be confirmed when ordering opens.',
   ],
   [
     'Can I order for my garden club or nursery?',
-    'Absolutely. Use the garden club and bulk order form to tell us about your collection and quantities. Pricing and timing will be confirmed personally before any commitment.',
+    'We welcome inquiries from garden clubs, nurseries, community projects, and larger collections. Tell us the approximate number of tags, the plants you want to label, and any preferred colors or timing. We’ll confirm the details before you commit.',
   ],
   [
     'Can I choose a different botanical illustration?',
-    'Yes. We suggest a stylized illustration based on your plant’s taxonomy, and you can choose any illustration in the library. These are decorative representations, not diagnostic botanical drawings.',
+    'Yes. We suggest an illustration to suit your plant, and you can choose another from the library. The illustrations are simple, decorative interpretations, with the plant’s name remaining the main focus.',
   ],
   [
-    'When will my order arrive?',
-    'Production lead times, shipping destinations, and rates must be confirmed by the owner before checkout opens. Once an order ships, you can check its progress using your order reference and email address.',
+    'Which colors are easiest to read?',
+    'A strong contrast between the base and lettering is a useful starting point. Try a dark plaque with pale or bright lettering, then compare it in the enlarged preview. Keep the wording short to give each line more room.',
+  ],
+  [
+    'When can I order?',
+    'Ordering is coming soon. You can design tags and save them in your bag now. Pricing, available colors, production timing, and shipping details will be confirmed before purchases begin.',
   ],
 ];
 export function FaqList({ limit }: { limit?: number }) {

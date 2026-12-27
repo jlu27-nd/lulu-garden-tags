@@ -1,17 +1,22 @@
-# Initial release validation
+# Release validation
 
-The final application source was checked on Node.js 24 in the task workspace.
+The storefront and design-version-2 update was checked on Node.js 24 in the task workspace.
 
 - Prettier format check: passed.
 - TypeScript strict type check: passed.
-- Vitest: 49 unit and database tests passed, including a real PostgreSQL engine through PGlite for migration, access-control, payment, and workflow behavior.
+- Vitest: 57 unit and database tests passed, including a real PostgreSQL engine through PGlite for migration, access-control, payment, and workflow behavior.
 - Optimized Next.js production build: passed.
-- Playwright: 20 tests passed against the production server, covering Chromium desktop and mobile layouts.
-- Automated axe checks: no violations under the selected WCAG 2 A/AA and 2.1 AA rules on the homepage and configurator in both viewports. This is not a complete manual accessibility audit.
+- Playwright: all 36 desktop/mobile test cases were verified against the production server. The first complete pass had 35 successful cases and one test navigation race; an explicit wait for the cart URL corrected that test, and its targeted rerun passed. No application workaround or assertion removal was used.
+- Automated axe checks: no violations under the selected WCAG 2 A/AA, 2.1 AA, and 2.2 AA rules on the homepage, designer, shop, product page, nonempty bag, checkout, and enlarged-preview dialog in both viewports. This is not a complete manual accessibility audit or certification.
 - All 20 public/operator entry routes rendered successfully without horizontal viewport overflow in the tested desktop and mobile sizes. Unknown routes returned HTTP 404 with the custom not-found page.
+- Visual review covered 320, 390, and 1440 pixel widths, including homepage, designer, product page, saved bag, and checkout. Product text remained readable, the header and color controls fit their viewports, and the final hero caption no longer overlaps the tag.
 - Customer journeys checked manual text, accents and punctuation, optional quote removal, keyboard synonym approval, illustration choice, live preview, upright common names, text-fit rejection, approval reset, cart persistence, quantity changes, removal, and disabled prelaunch checkout.
+- New color checks covered homepage-to-designer palette selection, reference and custom PETG color requests, invalid-hex rejection, contrast guidance, larger equally sized lettering, SVG download consistency, and saved color labels in the bag and checkout.
+- Existing version-one cart items retain their original layout and black/yellow colors. The unit suite also requires byte-identical legacy SVG rendering.
+- Both enlarged-preview triggers return keyboard focus after Escape. The actual-size region remains keyboard-focusable and horizontally reachable without overflowing the page.
 - Service-boundary checks rejected cross-site writes and unsigned payment events.
-- The server responded on its non-loopback address. The actual GBIF taxonomy adapter returned HTTP 200 for `Abies alba` and a matching result with recorded provenance. UI taxonomy tests separately use deterministic fixtures; they do not stand in for a live provider check.
+- The actual GBIF taxonomy adapter returned HTTP 200 for `Abies alba`, with a matching result and recorded GBIF provenance. UI taxonomy tests separately use deterministic fixtures; they do not stand in for a live provider check.
+- Public settings returned `commerceEnabled: false` and `pricingApproved: false`. Unapproved prices are hidden and the checkout does not accept payment.
 
 ## Remaining external verification
 
@@ -19,6 +24,6 @@ No remote Supabase database has been provisioned or migrated yet. The owner chos
 
 No real Stripe checkout, payment, refund, Shippo rate/label purchase, carrier tracking event, or Resend delivery was performed. Those credentials and business settings were not supplied. Commerce remains disabled by the code-level validated-renderer interlock as well as configuration gates.
 
-Manufacturing assets and physical print verification remain outstanding. The supplied prompt ended mid-section at the nozzle requirement. The development SVG renderer must not be treated as validated CAD.
+Manufacturing assets and physical print verification remain outstanding. No matching owner CAD or product photograph was found in the workspace or the connected asset searches performed for this update. The supplied prompt ended mid-section at the nozzle requirement. The development SVG renderer must not be treated as validated CAD. Requested PETG colors are preferences, not inventory reservations.
 
-The local Cloud test server uses inherited networking configuration and needs a manual restart after the environment wakes. The Vercel deployment, once ready, is the intended hosted deliverable. Deployment and GitHub CI status must be checked separately from the local results above.
+The local Cloud test server uses inherited networking configuration and needs a manual restart after the environment wakes. A protected Vercel preview is the hosted review target. Deployment and GitHub CI results must be checked independently of the local results above and matched to the exact Git revision.

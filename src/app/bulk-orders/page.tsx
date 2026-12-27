@@ -6,23 +6,16 @@ export const metadata = { title: 'Garden clubs & bulk orders' };
 export default function Bulk() {
   return (
     <>
-      <PageHeading
-        eyebrow="GARDENS GROW BETTER TOGETHER"
-        title="A little LuLu. A lot of possibilities."
-      >
-        For garden clubs, nurseries, arboretums, and collections with a story to tell.
+      <PageHeading title="Garden club & collection orders">
+        Personalized labels for garden clubs, nurseries, arboretums, and community gardens.
       </PageHeading>
       <section className="section-shell form-grid">
         <div>
           <Sprig className="bulk-sprig" />
-          <h2>
-            Every collection
-            <br />
-            <em>has its own character.</em>
-          </h2>
+          <h2>Plan a consistent set of labels.</h2>
           <p>
-            Tell us how many markers you have in mind, the plants you’re labeling, and any timing
-            you’re working toward. We’ll use that to put together the right next step.
+            Tell us how many markers you need, the plants you’re labeling, any preferred PETG
+            colors, and the date you’re working toward.
           </p>
           <ul className="feature-list">
             <li>Garden clubs and community projects</li>
@@ -31,8 +24,8 @@ export default function Bulk() {
             <li>Landscape professionals and memorial gardens</li>
           </ul>
           <div className="notice">
-            An inquiry is not an order. Volume pricing, production capacity, and delivery dates are
-            confirmed individually before payment.
+            There’s no commitment in an inquiry. We’ll confirm color availability, pricing, and
+            timing with you before an order is placed.
           </div>
         </div>
         <InquiryForm

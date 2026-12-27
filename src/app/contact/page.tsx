@@ -8,17 +8,13 @@ export default async function Contact() {
   const settings = await getSettings();
   return (
     <>
-      <PageHeading eyebrow="WE’RE HERE TO HELP" title="Let’s talk garden tags.">
-        A question about a design, your order, or something growing in your garden? Leave a note for
-        the LuLu team.
+      <PageHeading eyebrow="CUSTOMER CARE" title="Contact LuLu">
+        Choosing a name or a color combination? Planning something special for your garden? Here’s
+        where to get in touch with LuLu.
       </PageHeading>
       <section className="section-shell form-grid">
         <div>
-          <h2>
-            A personal touch.
-            <br />
-            <em>From people who care.</em>
-          </h2>
+          <h2>Help with names, colors, and orders.</h2>
           <p>
             LuLu is a family-operated business. This form is the place for product questions, order
             help, and accessibility feedback.
@@ -34,8 +30,8 @@ export default async function Contact() {
             <p style={{ whiteSpace: 'pre-line' }}>{settings.businessAddress}</p>
           )}
           <div className="notice">
-            Please include your order reference for order questions. Response times and direct
-            contact details will be confirmed by the owner before launch.
+            For an order question, include your order reference. For help with a design, tell us the
+            plant name, colors, or reading needs you have in mind.
           </div>
         </div>
         <InquiryForm

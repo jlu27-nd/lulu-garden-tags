@@ -36,8 +36,8 @@ export function OrderConfirmation() {
         <>
           <h2>No order to confirm yet.</h2>
           <p>
-            Payment is confirmed only after a verified message from our payment provider. A visit to
-            this page does not create an order.
+            Use the confirmation link from checkout to view your order. You can also track an order
+            with your reference number and email.
           </p>
           <Link href="/design" className="button primary">
             Design a tag ↗
@@ -46,7 +46,7 @@ export function OrderConfirmation() {
       ) : result?.paid ? (
         <>
           <div className="eyebrow">PAYMENT CONFIRMED</div>
-          <h2>A little something for your garden.</h2>
+          <h2>Thank you for your order.</h2>
           <p>
             Your order reference is <strong>{result.reference}</strong>. Your design is now awaiting
             review before production.
@@ -60,7 +60,7 @@ export function OrderConfirmation() {
           <h2>Checking your payment.</h2>
           <p role="status">
             {result?.error ||
-              'Your order is not yet confirmed. We’ll show confirmation once the payment provider has verified it.'}
+              'We’re checking your payment. Your confirmation will appear here when it is complete.'}
           </p>
           <button className="button primary" onClick={() => setRetry((n) => n + 1)}>
             Check again

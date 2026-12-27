@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import {
   assessDesign,
@@ -8,6 +9,12 @@ import {
   defaultDesign,
   formattedLine2,
   freezeDesign,
+  legacyDefaultDesign,
+  getDesignColors,
+  getTypography,
+  getInitialDesign,
+  colorContrast,
+  PETG_REFERENCE_COLORS,
   renderTagSvg,
 } from '../src/lib/design';
 import {
@@ -33,7 +40,7 @@ describe('reproducible garden tag designs', () => {
     expect(svg).toContain('viewBox="0 0 95 45"');
     expect(svg).toContain('#000000');
     expect(svg).toContain('#FFD600');
-    expect(svg).toContain('Development rendering');
+    expect(svg).toContain('Illustration; final details confirmed before production.');
     expect(svg).toBe(renderTagSvg(JSON.parse(JSON.stringify(defaultDesign))));
   });
   it('escapes personalized text without discarding punctuation or accents', () => {
@@ -177,5 +184,102 @@ describe('deterministic illustration hierarchy', () => {
         paths: ['M0 0" onload="alert(1)'],
       }).success,
     ).toBe(false);
+  });
+});
+
+describe('versioned lettering and requested PETG colors', () => {
+  it('preserves the original v1 proof byte-for-byte and reads legacy carts', () => {
+    const config = JSON.parse(
+      readFileSync(new URL('./fixtures/design-v1.json', import.meta.url), 'utf8'),
+    );
+    const svg = readFileSync(new URL('./fixtures/tag-v1.svg', import.meta.url), 'utf8');
+    expect(configSchema.parse(config).version).toBe(1);
+    expect(renderTagSvg(config)).toBe(svg);
+    expect(getDesignColors(config).base.hex).toBe('#000000');
+    expect(
+      cartItemSchema.safeParse({
+        id: '905384ab-713d-4775-baa2-9b809dd7b351',
+        design: config,
+        quantity: 1,
+      }).success,
+    ).toBe(true);
+  });
+  it('uses substantially larger, equal-sized text lines in new designs', () => {
+    const current = getTypography(defaultDesign),
+      previous = getTypography(legacyDefaultDesign);
+    expect(defaultDesign.version).toBe(2);
+    expect(current.line1).toBe(7.2);
+    expect(current.line1).toBe(current.line2);
+    expect(current.line1).toBeGreaterThan(previous.line1 * 1.3);
+    expect(current.line2).toBeGreaterThan(previous.line2 * 1.4);
+    const sizes = [...renderTagSvg(defaultDesign).matchAll(/font-size="([0-9.]+)"/g)].map((match) =>
+      Number(match[1]),
+    );
+    expect(sizes).toEqual([7.2, 7.2]);
+  });
+  it('keeps paired lettering at a shared bounded size for longer text', () => {
+    const typography = getTypography({ ...defaultDesign, line1: 'Acer palmatum cultivar' });
+    expect(typography.line1).toBe(typography.line2);
+    expect(typography.line1).toBeGreaterThanOrEqual(4.2);
+    expect(typography.line1).toBeLessThan(7.2);
+  });
+  it('preserves requested colors, names, and custom intent in stored designs', () => {
+    const design = {
+      ...defaultDesign,
+      colors: {
+        base: { name: 'Custom <cream> & sage', hex: '#E6E1C8', kind: 'custom' as const },
+        detail: { ...PETG_REFERENCE_COLORS[3] },
+      },
+    };
+    const saved = freezeDesign(configSchema.parse(design));
+    expect(JSON.parse(JSON.stringify(saved))).toMatchObject({ version: 2, colors: design.colors });
+    const svg = renderTagSvg(saved);
+    expect(svg).toContain('fill="#E6E1C8"');
+    expect(svg).toContain('stroke="#234B35"');
+    expect(svg).toContain('Custom &lt;cream&gt; &amp; sage');
+    expect(svg).not.toContain('<cream>');
+  });
+  it('rejects invalid color attributes and exposes low-contrast guidance without blocking a preference', () => {
+    expect(
+      configSchema.safeParse({
+        ...defaultDesign,
+        colors: {
+          ...defaultDesign.colors,
+          base: { ...defaultDesign.colors.base, hex: 'red" onload="alert(1)' },
+        },
+      }).success,
+    ).toBe(false);
+    expect(colorContrast('#000000', '#FFFFFF')).toBeCloseTo(21, 1);
+    const design = {
+      ...defaultDesign,
+      colors: { base: { ...PETG_REFERENCE_COLORS[2] }, detail: { ...PETG_REFERENCE_COLORS[6] } },
+    };
+    expect(assessDesign(design)).toContainEqual(
+      expect.objectContaining({ field: 'colors', severity: 'warning' }),
+    );
+    expect(configSchema.safeParse(design).success).toBe(true);
+  });
+  it('loads known palettes and safe personalization links without approving a design', () => {
+    expect(
+      getInitialDesign({
+        palette: 'forest-ivory',
+        line1: 'Acer palmatum',
+        line2: 'Mum’s maple',
+        illustration: 'maple',
+      }),
+    ).toMatchObject({
+      version: 2,
+      line1: 'Acer palmatum',
+      line2: 'Mum’s maple',
+      illustrationId: 'maple',
+      colors: { base: { name: 'Forest' }, detail: { name: 'Ivory' } },
+    });
+    expect(
+      getInitialDesign({ palette: 'unlisted', line1: 'a'.repeat(100), illustration: 'unknown' }),
+    ).toMatchObject({
+      line1: defaultDesign.line1,
+      illustrationId: 'fir',
+      colors: defaultDesign.colors,
+    });
   });
 });

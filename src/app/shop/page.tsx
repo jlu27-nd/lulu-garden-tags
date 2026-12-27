@@ -1,54 +1,52 @@
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { PageHeading } from '@/components/page-heading';
-import { GardenScene } from '@/components/garden-scene';
+import { ProductPortrait } from '@/components/product-portrait';
 import { getSettings } from '@/lib/server/settings';
-export const metadata = { title: 'The collection' };
+export const metadata = { title: 'Personalized garden tags' };
 export default async function Shop() {
   const settings = await getSettings();
   return (
     <>
-      <PageHeading eyebrow="THE LULU COLLECTION" title="A place for every plant.">
-        One thoughtfully designed marker. Make it personal with your plant’s name, a few words of
-        your own, and a botanical illustration.
+      <PageHeading title="Garden tags, made personal.">
+        Choose the names, illustration, and PETG colors for your plants. Preview every detail before
+        you save your design.
       </PageHeading>
       <section className="section-shell product-detail">
-        <Link href="/products/personalized-garden-tag" aria-label="View personalized garden tag">
-          <GardenScene />
-        </Link>
-        <div>
-          <div className="eyebrow">YOUR GARDEN. YOUR WORDS.</div>
+        <ProductPortrait />
+        <div className="product-detail-copy">
+          <p className="product-category">The LuLu garden tag</p>
           <h2>
-            The personalized
+            A clear name for
             <br />
-            <em>botanical tag.</em>
+            everything you grow.
           </h2>
           <p>
-            Arched. Raised. Easy to read. A small detail that brings a little more meaning to your
-            favorite growing things.
-          </p>
-          <p>
-            <strong>${(settings.unitPriceCents / 100).toFixed(2)}</strong>{' '}
-            <small>each{!settings.pricingApproved && ' · development price'}</small>
+            Two lines of raised text on a compact, arched plaque. Use the scientific name and
+            cultivar, a familiar common name, or a dedication you want to keep.
           </p>
           <ul className="feature-list">
-            <li>Two lines of customizable text</li>
-            <li>24 original botanical illustrations</li>
-            <li>Black PETG with raised yellow details</li>
-            <li>95 × 45 mm plaque</li>
+            <li>Your choice of text on both lines</li>
+            <li>24 botanical illustrations</li>
+            <li>Separate plaque and lettering colors</li>
+            <li>95 × 45 mm · 3D-printed PETG</li>
           </ul>
+          {settings.pricingApproved && (
+            <p>
+              <strong>${(settings.unitPriceCents / 100).toFixed(2)}</strong> per personalized tag
+            </p>
+          )}
           <Link href="/design" className="button primary">
-            Make it yours <ArrowUpRight size={17} />
+            Create your garden tag <ArrowRight size={17} />
           </Link>
-          <p style={{ marginTop: 20 }}>
-            <Link href="/products/personalized-garden-tag" className="text-link">
-              See all the details →
-            </Link>
-          </p>
-          <div className="notice">
-            Ordering opens after final pricing and manufacturing approval. You can design and save a
-            tag now.
-          </div>
+          {!settings.pricingApproved && (
+            <p className="order-availability">
+              Ordering opens soon. You can design and save your tags now.
+            </p>
+          )}
+          <Link href="/products/personalized-garden-tag" className="text-link">
+            Product details & dimensions <ArrowRight size={16} />
+          </Link>
         </div>
       </section>
     </>
