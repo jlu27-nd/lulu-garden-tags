@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.vercel/
+data/
+test-results/
+playwright-report/
+*.tsbuildinfo
+
+# Local API documentation research, not application assets
+gbif-reference.html
+gbif-sample.json
+
+supabase/.temp/
